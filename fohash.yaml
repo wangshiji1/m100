@@ -1,0 +1,29 @@
+version: "1.0"
+rules:
+    - id: webroot_monitor
+      name: 网站根目录监控
+      description: 监控网站根目录文件完整性
+      enabled: true
+      paths:
+        - /var/www/html
+      algorithm: sha256
+      interval: 30m
+      filter:
+        include_exts:
+            - .html
+            - .php
+            - .js
+            - .css
+        ignore_dot_files: true
+      notifiers:
+        - console
+        - file
+      created_at: 2026-05-29T22:00:53.7380552+08:00
+      updated_at: 2026-05-29T22:00:53.7380552+08:00
+notifiers:
+    - type: console
+      enabled: true
+    - type: file
+      enabled: true
+      config:
+        path: ./alerts.log
